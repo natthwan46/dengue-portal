@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
+const cloudinary = require('cloudinary').v2;
+const multer = require('multer');
 
 const { PrismaClient } = require('@prisma/client');
 const { PrismaLibSql } = require('@prisma/adapter-libsql');
@@ -44,6 +46,25 @@ console.log("Turso environment configuration detected.");
 
 app.use(cors());
 app.use(express.json());
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, callback) => {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (!allowedTypes.includes(file.mimetype)) {
+      return callback(new Error('รองรับเฉพาะไฟล์ JPG, PNG และ WEBP'));
+    }
+
+    callback(null, true);
+  },
+});
 
 
 // ==========================================
@@ -97,6 +118,83 @@ app.get('/api/reports', async (req, res) => {
 
   }
 
+});
+app.post('/api/breeding-reports', upload.single('photo'), async (req, res) => {
+  try {
+    const sourceType = String(req.body.sourceType || '').trim();
+    const latitude = parseOptionalNumber(req.body.latitude);
+    const longitude = parseOptionalNumber(req.body.longitude);
+
+    if (!sourceType) {
+      return res.status(400).json({
+        success: false,
+        message: 'กรุณาเลือกประเภทแหล่งน้ำขัง',
+      });
+    }
+
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        message: 'กรุณาแนบรูปภาพ',
+      });
+    }
+
+    if (latitude === null || longitude === null) {
+      return res.status(400).json({
+        success: false,
+        message: 'กรุณาอนุญาตให้ระบบใช้ตำแหน่งปัจจุบัน',
+      });
+    }
+
+    if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+      return res.status(400).json({
+        success: false,
+        message: 'พิกัดไม่ถูกต้อง',
+      });
+    }
+
+    const uploadedImage = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: 'dengue-portal/breeding-reports',
+          resource_type: 'image',
+          type: 'authenticated',
+        },
+        (error, result) => {
+          if (error) return reject(error);
+          resolve(result);
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    const report = await prisma.breedingReport.create({
+      data: {
+        sourceType,
+        latitude,
+        longitude,
+        photoUrl: uploadedImage.public_id,
+        status: 'pending',
+      },
+    });
+
+    res.status(201).json({
+      success: true,
+      message: 'ส่งรายงานเรียบร้อยแล้ว',
+      data: {
+        id: report.id,
+        status: report.status,
+      },
+    });
+  } catch (error) {
+    console.error('Create breeding report error:', error);
+
+    res.status(500).json({
+      success: false,
+      message: 'ไม่สามารถส่งรายงานได้',
+    });
+  }
 });
 
 

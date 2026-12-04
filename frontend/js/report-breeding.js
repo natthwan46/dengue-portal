@@ -10,6 +10,9 @@ const locationResult = document.getElementById('locationResult');
 
 const latitudeInput = document.getElementById('latitude');
 const longitudeInput = document.getElementById('longitude');
+const locationMapElement = document.getElementById('locationMap');
+let locationMap = null;
+let locationMarker = null;
 
 
 /* ==============================
@@ -85,6 +88,29 @@ locationButton.addEventListener('click', function () {
             latitudeInput.value = latitude;
             longitudeInput.value = longitude;
 
+            locationMapElement.style.display = 'block';
+
+            const latLng = [Number(latitude), Number(longitude)];
+
+            if (!locationMap) {
+                locationMap = L.map('locationMap').setView(latLng, 16);
+
+                L.tileLayer(
+                    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    {
+                        maxZoom: 19,
+                        attribution: '&copy; OpenStreetMap contributors'
+                    }
+                ).addTo(locationMap);
+
+                locationMarker = L.marker(latLng).addTo(locationMap);
+            } else {
+                locationMap.setView(latLng, 16);
+                locationMarker.setLatLng(latLng);
+            }
+
+            setTimeout(() => locationMap.invalidateSize(), 100);
+
             document.getElementById('latitudeText')
                 .textContent = latitude;
 
@@ -126,22 +152,18 @@ locationButton.addEventListener('click', function () {
    ส่งรายงาน
 ============================== */
 
-form.addEventListener('submit', function (event) {
-
+form.addEventListener('submit', async function (event) {
     event.preventDefault();
 
     const image = imageInput.files[0];
-    const area = document.getElementById('area').value.trim();
     const sourceType =
         document.getElementById('sourceType').value;
 
-    if (!image) {
-        alert('กรุณาถ่ายหรือเลือกรูปภาพ');
-        return;
-    }
+    const latitude = latitudeInput.value;
+    const longitude = longitudeInput.value;
 
-    if (!area) {
-        alert('กรุณาระบุสถานที่');
+    if (!image) {
+        alert('กรุณาแนบรูปภาพ');
         return;
     }
 
@@ -150,22 +172,55 @@ form.addEventListener('submit', function (event) {
         return;
     }
 
-    /*
-      ขั้นตอนถัดไป:
-      ส่ง FormData ไป Backend
-      POST /api/breeding-reports
-    */
+    if (!latitude || !longitude) {
+        alert('กรุณากดใช้ตำแหน่งปัจจุบันก่อนส่งรายงาน');
+        return;
+    }
 
-    form.style.display = 'none';
+    const formData = new FormData();
+    formData.append('photo', image);
+    formData.append('sourceType', sourceType);
+    formData.append('latitude', latitude);
+    formData.append('longitude', longitude);
 
-    document.getElementById('successBox')
-        .style.display = 'block';
+    const submitButton =
+        form.querySelector('button[type="submit"]');
 
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    });
+    submitButton.disabled = true;
+    submitButton.textContent = 'กำลังส่งรายงาน...';
 
+    try {
+        const response = await fetch(
+            'https://dengue-portal-api.onrender.com/api/breeding-reports',
+            {
+                method: 'POST',
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || 'ส่งรายงานไม่สำเร็จ'
+            );
+        }
+
+        form.style.display = 'none';
+
+        document.getElementById('successBox')
+            .style.display = 'block';
+
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    } catch (error) {
+        alert(error.message || 'เชื่อมต่อ Backend ไม่สำเร็จ');
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = '📤 ส่งรายงาน';
+    }
 });
 
 

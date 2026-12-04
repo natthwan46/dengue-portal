@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงานแหล่งน้ำขัง</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body>
+    <header class="admin-header">
+        <div>
+            <h1>📷 รายงานแหล่งน้ำขัง</h1>
+            <p>รายการแจ้งจากผู้ใช้งานทั่วไป</p>
+        </div>
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">
+            ← กลับหน้า Admin
+        </button>
+    </header>
+
+    <main class="admin-container">
+        <section class="welcome">
+            <h2>รายการแจ้งแหล่งน้ำขัง</h2>
+            <p>ตรวจสอบประเภทแหล่งน้ำขัง พิกัด และรูปภาพ</p>
+        </section>
+
+        <section class="admin-info">
+            <label for="adminKey">Admin API Key</label>
+            <input id="adminKey" type="password" autocomplete="off" placeholder= "API_ADMIN_KEY" >
+            <button type="button" id="refreshButton">🔄 รีเฟรช</button>
+            <p id="loading" style="display:none;">กำลังโหลด...</p>
+            <p id="message"></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>วันเวลาที่แจ้ง</th>
+                        <th>ประเภท</th>
+                        <th>พิกัด</th>
+                        <th>รูปภาพ</th>
+                        <th>สถานะ</th>
+                    </tr>
+                </thead>
+                <tbody id="breedingReportsBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="./js/admin.js"></script>
+    <script src="./js/breeding-reports.js"></script>
+</body>
+
+</html>

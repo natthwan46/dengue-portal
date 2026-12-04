@@ -18,6 +18,16 @@ model DengueReport {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
+model BreedingReport {
+  id        Int      @id @default(autoincrement())
+  sourceType String
+  latitude  Float?
+  longitude Float?
+  photoUrl  String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
 
 model SprayingSchedule {
   id          Int      @id @default(autoincrement())

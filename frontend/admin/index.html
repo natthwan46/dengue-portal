@@ -9,6 +9,7 @@
     <title>Admin Dashboard</title>
 
     <link rel="stylesheet" href="./css/admin.css">
+    <link rel="stylesheet" href="./css/spraying-menu.css">
 </head>
 
 <body>
@@ -27,11 +28,7 @@
             </p>
         </div>
 
-        <button
-            type="button"
-            class="logout-btn"
-            onclick="logoutAdmin()"
-        >
+        <button type="button" class="logout-btn" onclick="logoutAdmin()">
             🚪 ออกจากระบบ
         </button>
 
@@ -68,10 +65,7 @@
                  ข้อมูลระบาดวิทยา
             ========================== -->
 
-            <a
-                href="./epidemiology.html"
-                class="menu-card"
-            >
+            <a href="./epidemiology.html" class="menu-card">
 
                 <div class="menu-icon">
                     📊
@@ -97,10 +91,7 @@
                  จัดการข้อมูลพื้นที่
             ========================== -->
 
-            <a
-                href="./manage-reports.html"
-                class="menu-card"
-            >
+            <a href="./manage-reports.html" class="menu-card">
 
                 <div class="menu-icon">
                     📝
@@ -120,16 +111,20 @@
                 </div>
 
             </a>
+            <a href="./breeding-reports.html" class="menu-card">
+                <div class="menu-icon">📷</div>
+                <div>
+                    <h3>รายงานแหล่งน้ำขัง</h3>
+                    <p>ตรวจสอบรูปภาพและพิกัดที่ประชาชนแจ้ง</p>
+                </div>
+            </a>
 
 
             <!-- =========================
                  แผนที่พื้นที่เสี่ยง
             ========================== -->
 
-            <a
-                href="../map.html?from=admin"
-                class="menu-card"
-            >
+            <a href="../map.html?from=admin" class="menu-card">
 
                 <div class="menu-icon">
                     🗺️
@@ -152,13 +147,31 @@
 
 
             <!-- =========================
+                 เมนูจัดการตารางพ่นสารเคมี
+            ========================== -->
+            <a href="./spraying.html" class="menu-card">
+
+                <div class="menu-icon">
+                    🦟
+                </div>
+
+                <h3>
+                    จัดการตารางพ่นสารเคมี
+                </h3>
+                <p>
+                    เพิ่ม แก้ไข และลบข้อมูลกำหนดการพ่นสารเคมี
+                    ในพื้นที่ 50 เขต กรุงเทพมหานคร
+                </p>
+                </div>
+            </a>
+
+
+
+            <!-- =========================
                  หน้าผู้ใช้งานทั่วไป
             ========================== -->
 
-            <a
-                href="../index.html"
-                class="menu-card"
-            >
+            <a href="../index.html" class="menu-card">
 
                 <div class="menu-icon">
                     🏠
@@ -235,4 +248,4 @@
 
 </body>
 
-</html>3
+</html>
