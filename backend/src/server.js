@@ -197,6 +197,33 @@ app.post('/api/breeding-reports', upload.single('photo'), async (req, res) => {
   }
 });
 
+app.get('/api/breeding-reports', sprayingAdmin, async (req, res) => {
+  try {
+    const reports = await prisma.breedingReport.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+
+    const reportsWithPhotos = reports.map((report) => ({
+      ...report,
+      photoUrl: report.photoUrl
+        ? cloudinary.url(report.photoUrl, {
+          type: 'authenticated',
+          sign_url: true,
+          secure: true
+        })
+        : null
+    }));
+
+    res.set('Cache-Control', 'no-store');
+    return res.json({ success: true, reports: reportsWithPhotos });
+  } catch (error) {
+    console.error('โหลดรายงานแหล่งน้ำขังไม่สำเร็จ:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'ไม่สามารถโหลดรายงานได้'
+    });
+  }
+});
 
 // ==========================================
 // GET : ดูข้อมูลพื้นที่ตาม ID
