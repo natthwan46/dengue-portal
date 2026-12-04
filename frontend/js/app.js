@@ -9,7 +9,7 @@
 
 // เปลี่ยนเป็น URL Backend จริงจาก Render
 // ตัวอย่าง: https://dengue-portal-api.onrender.com
-const ONLINE_API = '';
+const ONLINE_API = 'https://dengue-portal-api.onrender.com';
 
 // รองรับ localhost และ IP ภายในเครือข่าย Wi-Fi
 const LOCAL_API = `http://${window.location.hostname}:5000`;
@@ -247,7 +247,19 @@ function updateReportTable(reports) {
 
     reportBody.innerHTML = '';
 
-    reports.forEach(report => {
+    const riskOrder = {
+        'สูง': 0,
+        'ปานกลาง': 1,
+        'ต่ำ': 2
+    };
+
+    const sortedReports = [...reports].sort(
+        (a, b) =>
+            (riskOrder[a.riskLevel] ?? 99) -
+            (riskOrder[b.riskLevel] ?? 99)
+    );
+
+    sortedReports.forEach(report => {
         const row = document.createElement('tr');
 
         row.innerHTML = `
