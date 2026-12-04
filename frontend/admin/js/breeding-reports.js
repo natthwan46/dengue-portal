@@ -43,12 +43,12 @@ async function loadBreedingReports() {
       throw new Error(result.message || 'โหลดรายงานไม่สำเร็จ');
     }
 
-    if (!result.data.length) {
+    if (!result.reports.length) {
       message.textContent = 'ยังไม่มีรายงานแหล่งน้ำขัง';
       return;
     }
 
-    result.data.forEach((report) => {
+    result.reports.forEach((report) => {
       const row = document.createElement('tr');
 
       const dateCell = document.createElement('td');
