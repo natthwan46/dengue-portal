@@ -24,22 +24,12 @@ form.addEventListener(
     // ข้อมูลเบื้องต้น
     // ======================================
 
-    const age =
-      Number(
-        document.getElementById('age').value
-      );
+    const age = Number.NaN;
+
+    const feverDays = Number.NaN;
 
 
-    const feverDays =
-      Number(
-        document.getElementById('feverDays').value
-      );
-
-
-    const temperature =
-      Number(
-        document.getElementById('temperature').value
-      );
+    const temperature = Number.NaN;
 
 
     // ======================================
@@ -70,45 +60,6 @@ form.addEventListener(
       );
 
 
-    // ======================================
-    // ตรวจสอบข้อมูล
-    // ======================================
-
-    if (
-      !Number.isFinite(age) ||
-      age <= 0
-    ) {
-
-      alert('กรุณากรอกอายุให้ถูกต้อง');
-
-      return;
-
-    }
-
-
-    if (
-      !Number.isFinite(feverDays) ||
-      feverDays < 0
-    ) {
-
-      alert('กรุณาระบุจำนวนวันที่มีไข้');
-
-      return;
-
-    }
-
-
-    if (
-      !Number.isFinite(temperature) ||
-      temperature < 30 ||
-      temperature > 45
-    ) {
-
-      alert('กรุณาระบุอุณหภูมิร่างกายให้ถูกต้อง');
-
-      return;
-
-    }
 
 
     // ======================================

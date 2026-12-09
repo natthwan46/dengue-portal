@@ -88,9 +88,8 @@
 
             <p>
                 แบบประเมินนี้เป็นเพียงเครื่องมือคัดกรองอาการเบื้องต้น
-                ไม่สามารถใช้ยืนยันหรือวินิจฉัยโรคไข้เลือดออกได้
                 หากมีอาการรุนแรงหรือมีสัญญาณอันตราย
-                ควรไปสถานพยาบาลเพื่อรับการประเมินจากบุคลากรทางการแพทย์
+                ควรไปสถานพยาบาลเพื่อรับการรักษาจากบุคลากรทางการแพทย์
             </p>
 
         </section>
@@ -102,9 +101,8 @@
 
         <form id="assessmentForm">
 
-
             <!-- =================================
-           STEP 1
+           STEP 1 : GENERAL SYMPTOMS
       ================================== -->
 
             <section class="assessment-card">
@@ -113,80 +111,6 @@
 
                     <div class="step-number">
                         1
-                    </div>
-
-                    <div>
-
-                        <h2>
-                            ข้อมูลเบื้องต้น
-                        </h2>
-
-                        <p class="section-description">
-                            กรุณากรอกข้อมูลตามอาการปัจจุบัน
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="form-grid">
-
-
-                    <!-- AGE -->
-
-                    <div class="form-group">
-
-                        <label for="age">
-                            อายุ
-                        </label>
-
-                        <input type="number" id="age" min="1" max="120" placeholder="เช่น 20" required>
-
-                    </div>
-
-
-                    <!-- FEVER DAYS -->
-
-                    <div class="form-group">
-
-                        <label for="feverDays">
-                            มีไข้กี่วัน?
-                        </label>
-
-                        <input type="number" id="feverDays" min="0" max="30" placeholder="จำนวนวัน" required>
-
-                    </div>
-
-
-                    <!-- TEMPERATURE -->
-
-                    <div class="form-group">
-
-                        <label for="temperature">
-                            อุณหภูมิร่างกาย (°C)
-                        </label>
-
-                        <input type="number" id="temperature" min="30" max="45" step="0.1" placeholder="เช่น 38.5"
-                            required>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- =================================
-           STEP 2 : GENERAL SYMPTOMS
-      ================================== -->
-
-            <section class="assessment-card">
-
-                <div class="card-heading">
-
-                    <div class="step-number">
-                        2
                     </div>
 
                     <div>
@@ -213,9 +137,6 @@
 
                         <input type="checkbox" name="symptom" value="ไข้สูง">
 
-                        <span class="symptom-icon">
-                            🌡️
-                        </span>
 
                         <div class="symptom-text">
 
@@ -224,7 +145,7 @@
                             </strong>
 
                             <small>
-                                มีไข้หรือรู้สึกร้อนผิดปกติ
+                                มีไข้สูงเฉียบพลัน
                             </small>
 
                         </div>
@@ -238,9 +159,6 @@
 
                         <input type="checkbox" name="symptom" value="ปวดศีรษะ">
 
-                        <span class="symptom-icon">
-                            🤕
-                        </span>
 
                         <div class="symptom-text">
 
@@ -249,7 +167,7 @@
                             </strong>
 
                             <small>
-                                มีอาการปวดศีรษะ
+                                มีอาการปวดศีรษะรุนแรง
                             </small>
 
                         </div>
@@ -257,24 +175,21 @@
                     </label>
 
 
-                    <!-- ปวดกระบอกตา -->
+                    <!-- ปวดเมื่อยกล้ามเนื้อ -->
 
                     <label class="symptom-item">
 
-                        <input type="checkbox" name="symptom" value="ปวดกระบอกตา">
+                        <input type="checkbox" name="symptom" value="ปวดกล้ามเนื้อ">
 
-                        <span class="symptom-icon">
-                            👁️
-                        </span>
 
                         <div class="symptom-text">
 
                             <strong>
-                                ปวดบริเวณกระบอกตา
+                                ปวดกล้ามเนื้อ
                             </strong>
 
                             <small>
-                                ปวดบริเวณรอบดวงตาหรือหลังดวงตา
+                                ปวดกล้ามเนื้อ ปวดข้อ หรือปวดกระดูก
                             </small>
 
                         </div>
@@ -282,24 +197,21 @@
                     </label>
 
 
-                    <!-- ปวดเมื่อย -->
+                    <!-- ปวดท้อง -->
 
                     <label class="symptom-item">
 
-                        <input type="checkbox" name="symptom" value="ปวดเมื่อย">
+                        <input type="checkbox" name="symptom" value="ปวดท้อง">
 
-                        <span class="symptom-icon">
-                            💪
-                        </span>
 
                         <div class="symptom-text">
 
                             <strong>
-                                ปวดเมื่อยตามตัว
+                                ปวดท้อง
                             </strong>
 
                             <small>
-                                ปวดกล้ามเนื้อหรือปวดตามร่างกาย
+                                ปวดท้องบริเวณชายโครงขวา
                             </small>
 
                         </div>
@@ -312,10 +224,6 @@
                     <label class="symptom-item">
 
                         <input type="checkbox" name="symptom" value="คลื่นไส้">
-
-                        <span class="symptom-icon">
-                            🤢
-                        </span>
 
                         <div class="symptom-text">
 
@@ -338,9 +246,6 @@
 
                         <input type="checkbox" name="symptom" value="เบื่ออาหาร">
 
-                        <span class="symptom-icon">
-                            🍽️
-                        </span>
 
                         <div class="symptom-text">
 
@@ -363,9 +268,6 @@
 
                         <input type="checkbox" name="symptom" value="มีผื่น">
 
-                        <span class="symptom-icon">
-                            🔴
-                        </span>
 
                         <div class="symptom-text">
 
@@ -374,7 +276,7 @@
                             </strong>
 
                             <small>
-                                พบผื่นหรือจุดแดงบริเวณผิวหนัง
+                                พบผื่นหรือจุดแดงบริเวณผิวหนัง เช่น แขน ขา ลำตัว หรือใบหน้า
                             </small>
 
                         </div>
@@ -388,9 +290,6 @@
 
                         <input type="checkbox" name="symptom" value="อ่อนเพลีย">
 
-                        <span class="symptom-icon">
-                            😴
-                        </span>
 
                         <div class="symptom-text">
 
@@ -412,7 +311,7 @@
 
 
             <!-- =================================
-           STEP 3 : WARNING SIGNS
+           STEP 2 : WARNING SIGNS
       ================================== -->
 
             <section class="assessment-card danger-card">
@@ -420,7 +319,7 @@
                 <div class="card-heading">
 
                     <div class="step-number">
-                        3
+                        2
                     </div>
 
                     <div>
@@ -430,7 +329,7 @@
                         </h2>
 
                         <p class="section-description">
-                            หากมีอาการต่อไปนี้ ควรให้ความสำคัญเป็นพิเศษ
+                            ในช่วงวันที่ 3-5 ไข้ลดลงหากพบอาการเหล้านี้ควรรีบไปโรงพยาบาลทันที
                         </p>
 
                     </div>
@@ -441,25 +340,18 @@
                 <div class="symptom-grid">
 
 
-                    <!-- ปวดท้อง -->
+                    <!-- ไข้ -->
 
                     <label class="symptom-item danger-symptom">
-
-                        <input type="checkbox" name="danger" value="ปวดท้องรุนแรง">
-
-                        <span class="symptom-icon">
-                            ⚠️
-                        </span>
+                      
 
                         <div class="symptom-text">
 
                             <strong>
-                                ปวดท้องมาก
+                                ไข้ลงแล้วแต่กลับซึมลงอ่อนเพลียมาก กระสับกระส่าย หรือมือเท้าเย็น
                             </strong>
 
-                            <small>
-                                ปวดท้องรุนแรงหรือกดเจ็บบริเวณท้อง
-                            </small>
+
 
                         </div>
 
@@ -470,21 +362,30 @@
 
                     <label class="symptom-item danger-symptom">
 
-                        <input type="checkbox" name="danger" value="อาเจียนต่อเนื่อง">
+                        <div class="symptom-text">
 
-                        <span class="symptom-icon">
-                            🤮
-                        </span>
+                            <strong>
+                                อาเจียนตลอดเวลา กินอาหารหรือจิบน้ำเกลือแร่ไม่ได้เลย
+                            </strong>
+
+
+
+                        </div>
+
+                    </label>
+
+
+                    <!-- ปวดท้อง -->
+
+                    <label class="symptom-item danger-symptom">
 
                         <div class="symptom-text">
 
                             <strong>
-                                อาเจียนต่อเนื่อง
+                                ปวดท้องรุนแรง โดยเฉพาะบริเวณชายโครงขวา
                             </strong>
 
-                            <small>
-                                มีอาการอาเจียนหลายครั้งหรืออาเจียนต่อเนื่อง
-                            </small>
+
 
                         </div>
 
@@ -495,47 +396,14 @@
 
                     <label class="symptom-item danger-symptom">
 
-                        <input type="checkbox" name="danger" value="มีเลือดออกผิดปกติ">
-
-                        <span class="symptom-icon">
-                            🚨
-                        </span>
 
                         <div class="symptom-text">
 
                             <strong>
-                                มีเลือดออกผิดปกติ
+                                มีเลือดออกผิดปกติ เช่น กำเดาไหล เลือดออกตามไรฟัน อาเจียนเป็นเลือดหรือถ่ายดำ
                             </strong>
 
-                            <small>
-                                เช่น เลือดกำเดา เลือดออกตามไรฟัน
-                                หรืออาการเลือดออกผิดปกติอื่น
-                            </small>
 
-                        </div>
-
-                    </label>
-
-
-                    <!-- ซึม -->
-
-                    <label class="symptom-item danger-symptom">
-
-                        <input type="checkbox" name="danger" value="ซึมหรืออ่อนเพลียมาก">
-
-                        <span class="symptom-icon">
-                            😵
-                        </span>
-
-                        <div class="symptom-text">
-
-                            <strong>
-                                ซึมหรืออ่อนเพลียมาก
-                            </strong>
-
-                            <small>
-                                รู้สึกซึมลง ไม่มีแรง หรือมีอาการผิดปกติชัดเจน
-                            </small>
 
                         </div>
 
