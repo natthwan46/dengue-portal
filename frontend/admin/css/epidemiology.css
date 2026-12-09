@@ -48,11 +48,9 @@ body {
 ======================================== */
 
 .epi-header {
-    background: linear-gradient(
-        135deg,
-        #5aaed6,
-        #82cbed
-    );
+    background: linear-gradient(135deg,
+            #5aaed6,
+            #82cbed);
 
     color: white;
 
@@ -471,7 +469,7 @@ body {
     margin-top: 20px;
 }
 
-.risk-summary > div {
+.risk-summary>div {
     padding: 18px;
 
     background: #f8fcfe;
@@ -777,5 +775,34 @@ tbody tr:hover {
     .officer-buttons a,
     .officer-buttons button {
         width: 100%;
+    }
+
+    /* ตัวกรองเขต */
+    .epi-filter {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .epi-filter h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .epi-filter label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+
+    .epi-filter select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d5e1e8;
+        border-radius: 8px;
+        font-size: 16px;
+        background: white;
     }
 }

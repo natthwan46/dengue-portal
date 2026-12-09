@@ -416,6 +416,12 @@ body {
 
     margin-top: 15px;
 }
+#locationMap {
+    width: 100%;
+    height: 260px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
 
 .location-result div {
     padding: 13px;

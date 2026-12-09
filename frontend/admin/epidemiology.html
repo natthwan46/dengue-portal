@@ -34,6 +34,16 @@
 
 
     <main class="epi-container">
+        <!-- เลือกพื้นที่เฝ้าระวัง -->
+        <section class="epi-filter">
+            <h2>📍 เลือกพื้นที่เฝ้าระวัง</h2>
+
+            <label for="district">เขตในกรุงเทพมหานคร</label>
+
+            <select id="district" name="district">
+                <option value="">ทุกเขตในกรุงเทพมหานคร</option>
+            </select>
+        </section>
 
         <!-- =============================
              สถานะระบบ
@@ -254,11 +264,7 @@
             </a>
 
 
-            <button
-                type="button"
-                class="action-button refresh-button"
-                onclick="loadEpidemiology()"
-            >
+            <button type="button" class="action-button refresh-button" onclick="loadEpidemiology()">
                 🔄 อัปเดตข้อมูล
             </button>
 
@@ -278,8 +284,18 @@
     </script>
 
 
-    <!-- JavaScript -->
+    <!-- รายชื่อ 50 เขต กรุงเทพมหานคร -->
+    <script src="../js/bangkok-districts.js"></script>
+
+    <!-- JavaScript Dashboard -->
     <script src="./js/epidemiology.js"></script>
+
+    <!-- เริ่มต้นช่องเลือกเขต -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            populateDistrictSelect("district", true);
+        });
+    </script>
 
 </body>
 

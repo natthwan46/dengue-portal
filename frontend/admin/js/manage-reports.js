@@ -196,8 +196,11 @@ function displayReports(reports) {
   emptyData.style.display =
     'none';
 
-
-  reports.forEach(
+  const riskOrder = { 'สูง': 1, 'ปานกลาง': 2, 'ต่ำ': 3 };
+  const sortedReports = [...reports].sort(
+    (a, b) => (riskOrder[a.riskLevel] ?? 99) - (riskOrder[b.riskLevel] ?? 99)
+  );
+  sortedReports.forEach(
     (report, index) => {
 
       const row =

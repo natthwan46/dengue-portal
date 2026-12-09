@@ -1,9 +1,34 @@
 
-const $ = id => document.getElementById(id);
+/* ==========================================
+   DENGUE PORTAL - SPRAYING ADMIN
+   จัดการตารางพ่นสารเคมีกำจัดยุง
+   รองรับ 50 เขต กรุงเทพมหานคร
+========================================== */
+
+const API_URL = "http://localhost:5000/api/spraying";
+
+const $ = (id) => document.getElementById(id);
+
 let records = [];
 
+const statusNames = {
+  scheduled: "รอดำเนินการ",
+  completed: "ดำเนินการแล้ว",
+  cancelled: "ยกเลิก"
+};
+
+/* ==========================================
+   วันที่และเวลา
+========================================== */
+
 function dateLabel(value) {
-  return new Date(value).toLocaleString("th-TH", {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return date.toLocaleString("th-TH", {
     timeZone: "Asia/Bangkok",
     dateStyle: "medium",
     timeStyle: "short"
@@ -11,6 +36,12 @@ function dateLabel(value) {
 }
 
 function localInput(iso) {
+  if (!iso) return "";
+
+  const date = new Date(iso);
+
+  if (Number.isNaN(date.getTime())) return "";
+
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
     year: "numeric",
@@ -19,85 +50,241 @@ function localInput(iso) {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23"
-  }).formatToParts(new Date(iso));
+  }).formatToParts(date);
 
-  const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+  const p = Object.fromEntries(
+    parts.map((x) => [x.type, x.value])
+  );
+
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
 function bangkokISO(value) {
-  return new Date(value + ":00+07:00").toISOString();
+  if (!value) {
+    throw new Error("กรุณาเลือกวันที่และเวลา");
+  }
+
+  const date = new Date(`${value}:00+07:00`);
+
+  if (Number.isNaN(date.getTime())) {
+    throw new Error("รูปแบบวันที่ไม่ถูกต้อง");
+  }
+
+  return date.toISOString();
 }
+
+/* ==========================================
+   แสดงข้อความ
+========================================== */
+
+function showMessage(text, isError = false) {
+  const message = $("message");
+
+  if (!message) return;
+
+  message.textContent = text;
+  message.style.color = isError
+    ? "#dc2626"
+    : "#16803c";
+}
+
+/* ==========================================
+   ล้างแบบฟอร์ม
+========================================== */
 
 function clearForm() {
   $("form").reset();
   $("id").value = "";
-  $("formTitle").textContent = "เพิ่มกำหนดการพ่นสารเคมี";
+  $("district").value = "";
+  $("formTitle").textContent =
+    "➕ เพิ่มกำหนดการพ่นสารเคมี";
 }
+
+/* ==========================================
+   เพิ่มเซลล์ในตาราง
+========================================== */
 
 function addCell(tr, value) {
   const td = document.createElement("td");
+
   td.textContent = value ?? "-";
+
   tr.appendChild(td);
+
   return td;
 }
 
+/* ==========================================
+   โหลดข้อมูลจาก Backend
+========================================== */
+
 async function load() {
+  const rows = $("rows");
+
   try {
-    const res = await fetch("/api/spraying", {
-      cache: "no-store"
+    rows.replaceChildren();
+
+    const loadingRow = document.createElement("tr");
+    const loadingCell = addCell(
+      loadingRow,
+      "กำลังโหลดข้อมูล..."
+    );
+
+    loadingCell.colSpan = 5;
+    rows.appendChild(loadingRow);
+
+    const response = await fetch(API_URL, {
+      method: "GET",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json"
+      }
     });
 
-    const json = await res.json();
-
-    if (!res.ok || !json.success) {
-      throw new Error(json.message || "โหลดข้อมูลไม่สำเร็จ");
+    if (!response.ok) {
+      throw new Error(
+        `Backend ตอบกลับ HTTP ${response.status}`
+      );
     }
 
-    records = json.data || [];
-    $("rows").replaceChildren();
+    const json = await response.json();
+
+    if (!json.success) {
+      throw new Error(
+        json.message || "โหลดข้อมูลไม่สำเร็จ"
+      );
+    }
+
+    records = Array.isArray(json.data)
+      ? json.data
+      : [];
+
+    rows.replaceChildren();
+
+    if (records.length === 0) {
+      const tr = document.createElement("tr");
+      const td = addCell(
+        tr,
+        "ยังไม่มีข้อมูลกำหนดการพ่นสารเคมี"
+      );
+
+      td.colSpan = 5;
+      rows.appendChild(tr);
+      return;
+    }
+
+    records.sort((a, b) =>
+      new Date(a.scheduledAt) -
+      new Date(b.scheduledAt)
+    );
 
     for (const item of records) {
       const tr = document.createElement("tr");
 
-      [
-        item.district,
-        item.location,
-        dateLabel(item.scheduledAt),
-        item.status
-      ].forEach(value => addCell(tr, value));
+      const districtName =
+        normalizeDistrict(item.district);
+
+      addCell(
+        tr,
+        districtName
+          ? `เขต${districtName}`
+          : "-"
+      );
+
+      addCell(tr, item.location);
+
+      addCell(
+        tr,
+        dateLabel(item.scheduledAt)
+      );
+
+      addCell(
+        tr,
+        statusNames[item.status] ||
+        item.status ||
+        "-"
+      );
 
       const actions = addCell(tr, "");
 
+      /* ปุ่มแก้ไข */
       const edit = document.createElement("button");
-      edit.textContent = "แก้ไข";
-      edit.onclick = () => {
-        ["id", "district", "location", "status", "notes"]
-          .forEach(field => {
-            $(field).value = item[field] ?? "";
-          });
+      edit.type = "button";
+      edit.textContent = "✏️ แก้ไข";
 
-        $("scheduledAt").value = localInput(item.scheduledAt);
-        $("formTitle").textContent = `แก้ไขรายการ #${item.id}`;
-        window.scrollTo(0, 0);
+      edit.onclick = () => {
+        $("id").value = item.id;
+
+        const selectedDistrict =
+          normalizeDistrict(item.district);
+
+        $("district").value =
+          BANGKOK_DISTRICTS.includes(selectedDistrict)
+            ? selectedDistrict
+            : "";
+
+        $("location").value =
+          item.location || "";
+
+        $("scheduledAt").value =
+          localInput(item.scheduledAt);
+
+        $("status").value =
+          item.status || "scheduled";
+
+        $("notes").value =
+          item.notes || "";
+
+        $("formTitle").textContent =
+          `✏️ แก้ไขกำหนดการ #${item.id}`;
+
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
       };
 
+      /* ปุ่มลบ */
       const del = document.createElement("button");
-      del.textContent = "ลบ";
+      del.type = "button";
+      del.textContent = "🗑️ ลบ";
       del.className = "danger";
+
       del.onclick = () => remove(item.id);
 
-      actions.append(edit, document.createTextNode(" "), del);
-      $("rows").appendChild(tr);
+      actions.append(
+        edit,
+        document.createTextNode(" "),
+        del
+      );
+
+      rows.appendChild(tr);
     }
 
   } catch (error) {
-    $("message").textContent = error.message;
+    console.error("Load spraying error:", error);
+
+    rows.replaceChildren();
+
+    const tr = document.createElement("tr");
+    const td = addCell(
+      tr,
+      "ไม่สามารถโหลดข้อมูลจาก Backend ได้"
+    );
+
+    td.colSpan = 5;
+    rows.appendChild(tr);
+
+    showMessage(error.message, true);
   }
 }
 
+/* ==========================================
+   ส่งคำขอไป Backend
+========================================== */
+
 async function apiRequest(url, method, body) {
-  const key = $("key").value;
+  const key = $("key").value.trim();
 
   if (!key) {
     throw new Error("กรุณากรอก Admin API Key");
@@ -109,61 +296,135 @@ async function apiRequest(url, method, body) {
       "Content-Type": "application/json",
       "x-admin-key": key
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body: body
+      ? JSON.stringify(body)
+      : undefined,
     cache: "no-store"
   });
 
   const json = await response.json();
 
   if (!response.ok || !json.success) {
-    throw new Error(json.message || "ดำเนินการไม่สำเร็จ");
+    throw new Error(
+      json.message || "ดำเนินการไม่สำเร็จ"
+    );
   }
 
   return json;
 }
 
-$("form").onsubmit = async event => {
+/* ==========================================
+   บันทึกข้อมูล
+========================================== */
+
+async function save(event) {
   event.preventDefault();
+
+  const saveBtn = $("saveBtn");
 
   try {
     const id = $("id").value;
 
+    const districtName =
+      normalizeDistrict($("district").value);
+
+    if (!BANGKOK_DISTRICTS.includes(districtName)) {
+      throw new Error(
+        "กรุณาเลือกเขตในกรุงเทพมหานคร"
+      );
+    }
+
     const payload = {
-      district: $("district").value,
-      location: $("location").value,
-      scheduledAt: bangkokISO($("scheduledAt").value),
+      district: districtName,
+      location: $("location").value.trim(),
+      scheduledAt: bangkokISO(
+        $("scheduledAt").value
+      ),
       status: $("status").value,
-      notes: $("notes").value
+      notes: $("notes").value.trim()
     };
 
-    await apiRequest(
-      id ? `/api/spraying/${id}` : "/api/spraying",
-      id ? "PUT" : "POST",
-      payload
-    );
+    if (!payload.location) {
+      throw new Error("กรุณากรอกสถานที่");
+    }
 
-    $("message").textContent = "บันทึกข้อมูลสำเร็จ";
+    saveBtn.disabled = true;
+    saveBtn.textContent = "กำลังบันทึก...";
+
+    const url = id
+      ? `${API_URL}/${encodeURIComponent(id)}`
+      : API_URL;
+
+    const method = id ? "PUT" : "POST";
+
+    await apiRequest(url, method, payload);
+
+    showMessage("บันทึกข้อมูลสำเร็จ");
+
     clearForm();
     await load();
 
   } catch (error) {
-    $("message").textContent = error.message;
-  }
-};
+    console.error("Save error:", error);
+    showMessage(error.message, true);
 
-async function remove(id) {
-  if (!confirm("ยืนยันการลบรายการนี้?")) return;
-
-  try {
-    await apiRequest(`/api/spraying/${id}`, "DELETE");
-    $("message").textContent = "ลบข้อมูลสำเร็จ";
-    await load();
-  } catch (error) {
-    $("message").textContent = error.message;
+  } finally {
+    saveBtn.disabled = false;
+    saveBtn.textContent = "💾 บันทึกข้อมูล";
   }
 }
 
-$("clear").onclick = clearForm;
-$("reload").onclick = load;
+/* ==========================================
+   ลบข้อมูล
+========================================== */
 
-load();
+async function remove(id) {
+  if (!confirm("ยืนยันการลบรายการนี้?")) {
+    return;
+  }
+
+  try {
+    await apiRequest(
+      `${API_URL}/${encodeURIComponent(id)}`,
+      "DELETE"
+    );
+
+    showMessage("ลบข้อมูลสำเร็จ");
+
+    await load();
+
+  } catch (error) {
+    console.error("Delete error:", error);
+    showMessage(error.message, true);
+  }
+}
+
+/* ==========================================
+   เริ่มต้นระบบ Admin
+========================================== */
+
+function initializeAdmin() {
+  // โหลดรายชื่อ 50 เขต
+  populateDistrictSelect("district", false);
+
+  // บันทึกข้อมูล
+  $("form").addEventListener("submit", save);
+
+  // ล้างแบบฟอร์ม
+  $("clear").addEventListener("click", clearForm);
+
+  // โหลดข้อมูลใหม่
+  $("reload").addEventListener("click", load);
+
+  // โหลดรายการจาก Backend
+  load();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener(
+    "DOMContentLoaded",
+    initializeAdmin
+  );
+} else {
+  initializeAdmin();
+}

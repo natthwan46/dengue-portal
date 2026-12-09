@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 
@@ -68,9 +67,7 @@
         <section>
             <h2>📋 รายการกำหนดการพ่นสารเคมี</h2>
 
-            <p id="message"
-               role="status"
-               aria-live="polite"></p>
+            <p id="message" role="status" aria-live="polite"></p>
 
             <div class="scroll">
                 <table>
@@ -111,14 +108,15 @@
         </p>
     </footer>
 
-    <!-- กำหนด URL ของ Backend ออนไลน์ -->
+
+    <!-- เชื่อมต่อ Backend ในเครื่อง -->
     <script>
-        window.DENGUE_API_BASE_URL =
-            "https://dengue-portal-api.vercel.app";
+        window.DENGUE_API_BASE_URL = "http://localhost:5000";
     </script>
 
     <!-- โหลดระบบตารางพ่นสารเคมี -->
-    <script src="./js/spraying.js"></script>
+    <script src="./js/spraying.js?v=2"></script>
 
 </body>
+
 </html>

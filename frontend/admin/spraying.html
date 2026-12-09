@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>จัดการตารางพ่นสารเคมี | Dengue Portal</title>
+
+    <!-- CSS สำหรับหน้า Admin -->
+    <link rel="stylesheet"
+          href="./css/spraying-admin.css">
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <h1>🦟 ระบบจัดการตารางพ่นสารเคมีกำจัดยุง</h1>
+
+        <p>
+            ระบบเฝ้าระวังและป้องกันโรคไข้เลือดออก
+            กรุงเทพมหานคร
+        </p>
+
+        <nav>
+            <a href="./index.html">
+                ← กลับหน้า Admin Dashboard
+            </a>
+
+            <a href="../index.html">
+                🏠 กลับหน้าหลัก
+            </a>
+
+            <a href="../spraying.html">
+                📋 ดูตารางสำหรับประชาชน
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ========== ADMIN AUTH ========== -->
+        <section>
+            <h2>🔐 ยืนยันสิทธิ์เจ้าหน้าที่</h2>
+
+            <p class="hint">
+                กรุณากรอกรหัสสำหรับจัดการข้อมูล
+                เพื่อเพิ่ม แก้ไข หรือลบกำหนดการพ่นสารเคมี
+            </p>
+
+            <label for="key">
+                Admin API Key
+
+                <input
+                    type="password"
+                    id="key"
+                    placeholder="กรอกรหัสสำหรับเจ้าหน้าที่"
+                    autocomplete="off"
+                >
+            </label>
+
+            <p class="hint">
+                หมายเหตุ: การใช้ API Key ในหน้าเว็บนี้
+                เหมาะสำหรับการทดสอบระบบเท่านั้น
+                การใช้งานจริงควรตรวจสอบสิทธิ์จาก Backend
+                และใช้ระบบยืนยันตัวตนที่ปลอดภัย
+            </p>
+        </section>
+
+
+        <!-- ========== ADD / EDIT FORM ========== -->
+        <section>
+
+            <h2 id="formTitle">
+                ➕ เพิ่มกำหนดการพ่นสารเคมี
+            </h2>
+
+            <p class="hint">
+                บันทึกข้อมูลกำหนดการพ่นสารเคมี
+                ในพื้นที่ 50 เขต กรุงเทพมหานคร
+            </p>
+
+            <form id="form">
+
+                <!-- ID สำหรับแก้ไขรายการ -->
+                <input type="hidden" id="id">
+
+                <!-- เขต -->
+                <label for="district">
+                    เขตที่ดำเนินการ *
+
+                    <select
+                        id="district"
+                        name="district"
+                        required
+                    >
+                        <option value="">
+                            กรุณาเลือกเขต
+                        </option>
+                    </select>
+                </label>
+
+                <!-- สถานที่ -->
+                <label for="location">
+                    พื้นที่ / สถานที่ *
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="เช่น ชุมชนคลองจั่น"
+                        maxlength="250"
+                        required
+                    >
+                </label>
+
+                <!-- วันและเวลา -->
+                <label for="scheduledAt">
+                    วันที่และเวลาพ่นสารเคมี *
+
+                    <input
+                        type="datetime-local"
+                        id="scheduledAt"
+                        required
+                    >
+                </label>
+
+                <!-- สถานะ -->
+                <label for="status">
+                    สถานะการดำเนินงาน *
+
+                    <select id="status" required>
+
+                        <option value="scheduled">
+                            รอดำเนินการ
+                        </option>
+
+                        <option value="completed">
+                            ดำเนินการแล้ว
+                        </option>
+
+                        <option value="cancelled">
+                            ยกเลิก
+                        </option>
+
+                    </select>
+                </label>
+
+                <!-- หมายเหตุ -->
+                <label for="notes">
+                    รายละเอียดเพิ่มเติม
+
+                    <textarea
+                        id="notes"
+                        rows="4"
+                        placeholder="เช่น จุดนัดหมายหรือรายละเอียดการดำเนินงาน"
+                    ></textarea>
+                </label>
+
+                <!-- ปุ่มจัดการ -->
+                <div class="actions">
+
+                    <button
+                        type="submit"
+                        id="saveBtn"
+                    >
+                        💾 บันทึกข้อมูล
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clear"
+                        class="secondary"
+                    >
+                        ล้างแบบฟอร์ม
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- ข้อความแจ้งผล -->
+            <p
+                id="message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </section>
+
+
+        <!-- ========== TABLE ========== -->
+        <section>
+
+            <h2>📋 รายการนัดหมายพ่นสารเคมี</h2>
+
+            <p class="hint">
+                แสดงกำหนดการที่บันทึกไว้ในฐานข้อมูล
+                เจ้าหน้าที่สามารถแก้ไขหรือลบรายการได้
+            </p>
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    id="reload"
+                >
+                    🔄 โหลดข้อมูลล่าสุด
+                </button>
+
+                <a href="../spraying.html">
+                    📅 ดูตารางสำหรับประชาชน
+                </a>
+
+            </div>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>เขต</th>
+                            <th>สถานที่</th>
+                            <th>วันและเวลา</th>
+                            <th>สถานะ</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rows">
+
+                        <tr>
+                            <td colspan="5">
+                                กำลังโหลดข้อมูล...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>
+            Dengue Portal |
+            ระบบเฝ้าระวังและป้องกันโรคไข้เลือดออก
+        </p>
+    </footer>
+
+
+    <!-- ========== ADMIN LOGIN CHECK ========== -->
+    <script>
+        if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+            window.location.replace("./login.html");
+        }
+    </script>
+
+
+    <!-- ========== 50 BANGKOK DISTRICTS ========== -->
+    <script src="../js/bangkok-districts.js"></script>
+
+    <!-- ========== ADMIN MANAGEMENT ========== -->
+    <script src="./js/spraying-admin.js"></script>
+
+    <!-- ========== INITIALIZE DISTRICTS ========== -->
+    <script>
+        function initializeAdminDistricts() {
+            if (typeof populateDistrictSelect === "function") {
+                populateDistrictSelect("district", false);
+            } else {
+                console.error(
+                    "ไม่พบฟังก์ชัน populateDistrictSelect ใน bangkok-districts.js"
+                );
+            }
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener(
+                "DOMContentLoaded",
+                initializeAdminDistricts
+            );
+        } else {
+            initializeAdminDistricts();
+        }
+    </script>
+
+</body>
+</html>

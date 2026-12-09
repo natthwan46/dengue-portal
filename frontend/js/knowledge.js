@@ -305,6 +305,7 @@ searchInput.addEventListener(
         : 'none';
 
   }
+
 );
 
 

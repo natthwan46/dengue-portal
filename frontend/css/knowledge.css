@@ -438,8 +438,8 @@ body {
 
     background: linear-gradient(
         135deg,
-        #4f9fc8,
-        #72bee2
+        #c02828,
+        #dc2626
     );
 
     color: white;
@@ -815,4 +815,7 @@ body {
     .modal-box {
         padding: 22px 18px;
     }
+}
+.search-section {
+    display: none;
 }
