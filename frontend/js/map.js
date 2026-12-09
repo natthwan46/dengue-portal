@@ -10,7 +10,7 @@
 
 // ใส่ URL Backend จริงจาก Render
 // ตัวอย่าง https://your-backend.onrender.com
-const ONLINE_API = '';
+const ONLINE_API = 'https://dengue-portal-api.onrender.com';
 
 // ใช้ Backend ในเครื่องเมื่อเปิดผ่าน HTTP
 const LOCAL_API =
