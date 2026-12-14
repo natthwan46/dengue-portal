@@ -14,7 +14,7 @@
             <h1>📷 รายงานแหล่งน้ำขัง</h1>
             <p>รายการแจ้งจากผู้ใช้งานทั่วไป</p>
         </div>
-        <button type="button" class="logout-btn" onclick="logoutAdmin()">
+        <button type="button" class="logout-btn" onclick="window.location.href='./index.html'">
             ← กลับหน้า Admin
         </button>
     </header>
@@ -27,7 +27,7 @@
 
         <section class="admin-info">
             <label for="adminKey">Admin API Key</label>
-            <input id="adminKey" type="password" autocomplete="off" placeholder= "API_ADMIN_KEY" >
+            <input id="adminKey" type="password" autocomplete="off" placeholder="API_ADMIN_KEY">
             <button type="button" id="refreshButton">🔄 รีเฟรช</button>
             <p id="loading" style="display:none;">กำลังโหลด...</p>
             <p id="message"></p>
