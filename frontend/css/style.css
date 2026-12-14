@@ -904,6 +904,40 @@ tbody tr:hover {
 
 }
 
+.install-app-btn {
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    background: rgba(255, 255, 255, 0.95);
+
+    color: #2f779e;
+
+    padding: 10px 18px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(47, 119, 158, 0.15);
+
+    transition: 0.2s ease;
+
+}
+
+.install-app-btn:hover {
+
+    background: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 16px rgba(47, 119, 158, 0.22);
+
+}
+
 /* ==============================
 
    MOBILE
@@ -1071,40 +1105,6 @@ tbody tr:hover {
    INSTALL APP BUTTON
 
 ========================= */
-
-    .install-app-btn {
-
-        border: 1px solid rgba(255, 255, 255, 0.7);
-
-        background: rgba(255, 255, 255, 0.95);
-
-        color: #2f779e;
-
-        padding: 10px 18px;
-
-        border-radius: 12px;
-
-        font-size: 14px;
-
-        font-weight: 700;
-
-        cursor: pointer;
-
-        box-shadow: 0 4px 12px rgba(47, 119, 158, 0.15);
-
-        transition: 0.2s ease;
-
-    }
-
-    .install-app-btn:hover {
-
-        background: #ffffff;
-
-        transform: translateY(-2px);
-
-        box-shadow: 0 6px 16px rgba(47, 119, 158, 0.22);
-
-    }
 
     .install-app-btn:active {
 
